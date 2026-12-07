@@ -1,0 +1,27 @@
+---
+import { site, about } from '@/data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section id="a-propos" class="wrap py-20 lg:py-28">
+  <SectionHead index="04 / À propos" title="À propos" />
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-3" data-reveal>
+      <!-- Remplacer par une photo : src/assets/portrait.jpg et le composant Image d'Astro -->
+      <div class="grid aspect-[4/5] max-w-60 place-items-center rounded-2xl border border-rule bg-accent-tint" aria-hidden="true">
+        <span class="display text-7xl font-extrabold text-accent">{site.name.split(' ').map((w) => w[0]).join('')}</span>
+      </div>
+    </div>
+    <div class="space-y-5 text-lg text-ink-soft lg:col-span-5" data-reveal style="--d:1">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <dl class="divide-y divide-rule border-y border-rule lg:col-span-4" data-reveal style="--d:2">
+      {about.facts.map((f) => (
+        <div class="flex justify-between gap-6 py-4">
+          <dt class="font-mono text-xs text-muted uppercase">{f.label}</dt>
+          <dd class="text-right text-ink">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

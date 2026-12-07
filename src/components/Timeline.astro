@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import { monthYear, duration } from '@/lib/dates';
+
+const all = (await getCollection('experiences')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const groups = [
+  { title: 'Expériences', items: all.filter((e) => e.data.kind === 'work') },
+  { title: 'Formation', items: all.filter((e) => e.data.kind === 'education') },
+].filter((g) => g.items.length);
+---
+
+<section id="parcours" class="wrap py-20 lg:py-28">
+  <SectionHead index="02 / Parcours" title="Parcours" />
+  <div class="grid gap-16 lg:grid-cols-12">
+    {groups.map((g, gi) => (
+      <div class:list={[groups.length === 1 ? 'lg:col-span-9 lg:col-start-4' : gi === 0 ? 'lg:col-span-6 lg:col-start-4' : 'lg:col-span-3']}>
+        {groups.length > 1 && <h3 class="eyebrow mb-6">{g.title}</h3>}
+        <ol class="relative border-l border-rule">
+          {g.items.map(({ data: e }, i) => (
+            <li class="relative pb-12 pl-8 last:pb-0" data-reveal style={`--d:${i}`}>
+              <span class:list={['absolute top-2 -left-[5px] size-[9px] rounded-full border', !e.end ? 'border-accent bg-accent' : 'border-rule-strong bg-paper']} aria-hidden="true"></span>
+              <p class="font-mono text-xs text-muted">
+                <time datetime={e.start}>{monthYear(e.start)}</time> – {e.end ? <time datetime={e.end}>{monthYear(e.end)}</time> : <span class="text-accent">aujourd’hui</span>}
+                {e.kind === 'work' && <><span class="mx-1.5">·</span>{duration(e.start, e.end)}</>}
+              </p>
+              <h4 class:list={['display mt-2 font-bold tracking-tight text-ink', e.kind === 'work' ? 'text-2xl' : 'text-xl']}>{e.title}</h4>
+              <p class="mt-1 text-ink-soft">{e.org}{e.contract && <span class="text-muted"> · {e.contract}</span>}{e.place && <span class="text-muted"> · {e.place}</span>}</p>
+              {e.highlights.length > 0 && (
+                <ul class="mt-4 space-y-2 text-ink-soft">
+                  {e.highlights.map((h) => <li class="relative pl-5 before:absolute before:top-[0.8em] before:left-0 before:h-px before:w-2.5 before:bg-accent">{h}</li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { skills } from '@/data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section id="competences" class="wrap py-20 lg:py-28">
+  <SectionHead index="03 / Compétences" title="Boîte à outils" kicker="Les technologies que j’utilise au quotidien. En couleur, celles que je maîtrise le mieux." />
+  <div class="grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+    {skills.map((g, i) => {
+      const focus = g.focus ?? [];
+      const items = [...focus, ...g.items.filter((s) => !focus.includes(s))];
+      return (
+        <div class="bg-paper p-6 lg:p-8" data-reveal style={`--d:${i}`}>
+          <h3 class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</h3>
+          <p class="display mt-3 text-2xl font-bold tracking-tight text-ink">{g.title}</p>
+          <ul class="mt-6 space-y-2.5">
+            {items.map((s) => (
+              <li class:list={['flex items-center gap-2.5', focus.includes(s) ? 'font-medium text-ink' : 'text-ink-soft']}>
+                <span class:list={['size-1.5 rounded-full', focus.includes(s) ? 'bg-accent' : 'bg-rule-strong']} aria-hidden="true"></span>
+                {s}{focus.includes(s) && <span class="sr-only"> (point fort)</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</section>

@@ -1,54 +1,18 @@
-# --- ÉTAPE 1 : BUILD DU FRONTEND ---
-FROM node:20-alpine as frontend-build
-
-# Activation de pnpm
-RUN corepack enable && corepack prepare pnpm@10.34.7 --activate
-
-WORKDIR /app/frontend
-
-# Copie des dépendances frontend
-COPY frontend/package.json frontend/pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile
-
-# Copie du code source frontend
-COPY frontend/ .
-
-# Build du frontend (génère le dossier dist)
-ENV VITE_API_URL=/api
-RUN pnpm run build
-
-
-# --- ÉTAPE 2 : PRÉPARATION DU BACKEND ---
-FROM node:20 as backend
-
-# Installation de pnpm
-RUN corepack enable && corepack prepare pnpm@10.34.7 --activate
-
+# --- Build du site statique ---
+FROM node:22-alpine AS build
+RUN corepack enable
 WORKDIR /app
-
-# Copie des dépendances backend
-COPY backend/package.json backend/pnpm-lock.yaml* ./
-
-# Configuration pour better-sqlite3
-RUN printf "onlyBuiltDependencies:\n  - better-sqlite3\n  - sqlite3\n  - sequelize\n" > pnpm-workspace.yaml
-
-# Installation des dépendances backend
+COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
+COPY . .
+# Adresse publique du site (sitemap, balises de partage)
+ARG SITE_URL=https://nbrcs.pro
+ENV SITE_URL=$SITE_URL
+RUN pnpm build
 
-# Copie du code source backend
-COPY backend/ .
-
-# --- ÉTAPE 3 : ASSEMBLAGE FINAL ---
-# On copie le build du frontend (dist) vers le dossier public du backend
-COPY --from=frontend-build /app/frontend/dist ./public
-
-# Création du dossier pour la persistance des données (volume Coolify sur /app/data)
-RUN mkdir -p /app/data
-ENV DB_PATH=/app/data/database.sqlite
-ENV NODE_ENV=production
-
-# Exposition du port
+# --- Service des fichiers ---
+FROM nginx:1.29-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+# Même port que l'ancienne version, pour ne rien changer dans Coolify
 EXPOSE 3000
-
-# Démarrage du serveur
-CMD ["pnpm", "start"]

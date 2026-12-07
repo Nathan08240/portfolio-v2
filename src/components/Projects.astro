@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import ProjectCover from './ProjectCover.astro';
+import ProjectMeta from './ProjectMeta.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [featured, ...rest] = projects;
+---
+
+<section id="projets" class="wrap py-20 lg:py-28">
+  <SectionHead index="01 / Projets" title="Projets choisis" kicker="Quelques réalisations, du besoin de départ jusqu’à la mise en ligne." />
+  {featured && (
+    <a href={`/projets/${featured.id}/`} class="group grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10" data-reveal>
+      <ProjectCover project={featured} eager class="lg:col-span-8" />
+      <div class="lg:col-span-4 lg:pb-2">
+        <ProjectMeta project={featured} index={1} large />
+      </div>
+    </a>
+  )}
+  {rest.length > 0 && (
+    <ul class:list={['mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2', rest.length % 3 === 0 && 'lg:grid-cols-3']}>
+      {rest.map((p, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <a href={`/projets/${p.id}/`} class="group grid gap-6">
+            <ProjectCover project={p} />
+            <div><ProjectMeta project={p} index={i + 2} /></div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

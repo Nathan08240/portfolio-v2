@@ -1,0 +1,63 @@
+---
+// Plan isométrique d'une application : trois couches traversées par des requêtes.
+// SVG pur, animé en CSS : aucun JavaScript, et figé si l'animation est réduite.
+const cx = 200, w = 150, h = 78, t = 10;
+const layers = [
+  { y: 92, label: 'Interface' },
+  { y: 212, label: 'API' },
+  { y: 332, label: 'Données' },
+];
+const pt = (u: number, v: number, cy: number) => [cx + ((u - v) * w) / 2, cy + ((u + v) * h) / 2];
+const poly = (pts: number[][]) => pts.map((p) => p.join(',')).join(' ');
+const grid = (cy: number) =>
+  [-0.5, 0, 0.5].flatMap((k) => [[pt(k, -1, cy), pt(k, 1, cy)], [pt(-1, k, cy), pt(1, k, cy)]]);
+// Quatre canalisations verticales : position horizontale et décalage vertical sur la plaque
+const pipes = [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([u, v]) => {
+  const [x, off] = pt(u, v, 0);
+  return { x, off };
+});
+const top = layers[0].y, bottom = layers[2].y;
+---
+
+<svg viewBox="40 0 440 440" class="stack" role="img" aria-label="Schéma : une interface, une API et une base de données reliées par des requêtes">
+  <g class="stack-float">
+    {pipes.map(({ x, off }) => <line x1={x} y1={top + off} x2={x} y2={bottom + off} class="pipe" />)}
+
+    {[...layers].reverse().map(({ y, label }, i) => (
+      <g class="layer" style={`--i:${2 - i}`}>
+        <polygon points={poly([pt(-1, 1, y), pt(1, 1, y), [pt(1, 1, y)[0], pt(1, 1, y)[1] + t], [pt(-1, 1, y)[0], pt(-1, 1, y)[1] + t]])} class="side-l" />
+        <polygon points={poly([pt(1, 1, y), pt(1, -1, y), [pt(1, -1, y)[0], pt(1, -1, y)[1] + t], [pt(1, 1, y)[0], pt(1, 1, y)[1] + t]])} class="side-r" />
+        <polygon points={poly([pt(-1, -1, y), pt(1, -1, y), pt(1, 1, y), pt(-1, 1, y)])} class="face" />
+        {grid(y).map(([a, b]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class="grid" />)}
+        <line x1={pt(1, -1, y)[0] + 6} y1={y} x2={pt(1, -1, y)[0] + 26} y2={y} class="leader" />
+        <text x={pt(1, -1, y)[0] + 32} y={y + 4} class="label">{label}</text>
+      </g>
+    ))}
+
+    {pipes.map(({ x, off }, i) => (
+      <circle cx={x} cy={top + off} r="5" class="packet" style={`--k:${i}; --dist:${bottom - top}px`} />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .stack { width: 100%; height: auto; overflow: visible; }
+  .face { fill: var(--surface); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+  .side-l { fill: var(--rule); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+  .side-r { fill: var(--rule-strong); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+  .layer:last-of-type .face { fill: var(--accent-tint); }
+  .grid { stroke: var(--rule-strong); stroke-width: 0.75; stroke-dasharray: 2 4; }
+  .pipe { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+  .leader { stroke: var(--muted); stroke-width: 1; }
+  .label { fill: var(--ink-soft); font: 500 12px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+  .packet { fill: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .layer { animation: drop 0.9s var(--ease-out-soft) both; animation-delay: calc(var(--i) * 120ms + 150ms); }
+    .stack-float { animation: float 7s ease-in-out infinite; }
+    .packet { animation: travel 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate; animation-delay: calc(var(--k) * -0.8s); }
+  }
+  @keyframes drop { from { opacity: 0; transform: translateY(-28px); } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes travel { to { transform: translateY(var(--dist)); } }
+</style>
