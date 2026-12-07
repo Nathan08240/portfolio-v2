@@ -1,0 +1,50 @@
+---
+import { site } from '@/data/site';
+import SectionHead from './SectionHead.astro';
+
+const [user, domain] = site.email.split('@');
+const links = [
+  { label: 'GitHub', href: site.links.github },
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'CV (PDF)', href: site.cv },
+].filter((l) => l.href);
+---
+
+<section id="contact" class="wrap py-20 lg:py-32">
+  <SectionHead index="05 / Contact" title="Parlons-en" kicker="Une question technique, un projet ou juste l’envie d’échanger : mon e-mail est ouvert." />
+  <div class="lg:grid lg:grid-cols-12">
+    <div class="lg:col-span-9 lg:col-start-4" data-reveal>
+      <a href={`mailto:${site.email}`} class="group display inline-block text-email font-extrabold text-ink [overflow-wrap:anywhere] transition-colors hover:text-accent">
+        <span class="link-u">{user}@<wbr />{domain}</span>
+      </a>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-ghost" data-copy={site.email}>
+          <span data-copy-label>Copier l’adresse</span>
+        </button>
+        {links.map((l) => (
+          <a href={l.href} class="btn-ghost" target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            {l.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector('[data-copy-label]');
+    const status = document.querySelector('[data-copy-status]');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = 'Adresse copiée ✓';
+        if (status) status.textContent = 'Adresse e-mail copiée';
+        setTimeout(() => { if (label) label.textContent = 'Copier l’adresse'; }, 2000);
+      } catch {
+        if (label) label.textContent = 'Copie impossible';
+      }
+    });
+  });
+</script>

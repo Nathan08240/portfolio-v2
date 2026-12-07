@@ -1,0 +1,25 @@
+# Parcours. kind: work (expérience) ou education (formation).
+# Dates au format AAAA-MM, end absent = en cours. Les réalisations (highlights) sont À COMPLÉTER.
+- id: oci
+  kind: work
+  title: Développeur full-stack
+  org: OCI
+  place: Reims
+  start: "2026-05"
+  highlights: []
+- id: independant
+  kind: work
+  title: Développeur full-stack indépendant
+  org: Freelance
+  place: Reims
+  start: "2025-05"
+  end: "2026-04"
+  highlights: []
+- id: hktech
+  kind: work
+  title: Développeur full-stack
+  org: HKTECH
+  place: Reims
+  start: "2023-01"
+  end: "2025-04"
+  highlights: []

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean; class?: string }
+const { project, eager = false, class: cls = '' } = Astro.props;
+const { cover, coverAlt, title, stack } = project.data;
+const words = title.split(/\s+/).filter((w) => w.length > 2 || /\d/.test(w));
+const initials = words.slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+---
+
+<div class={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-rule bg-surface ${cls}`}>
+  {cover ? (
+    <Image src={cover} alt={coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" loading={eager ? 'eager' : 'lazy'} class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+  ) : (
+    <div class="cover-ph absolute inset-0 grid place-items-center" aria-hidden="true">
+      <span class="display text-[clamp(4rem,10vw,9rem)] font-extrabold text-ink/90 transition-transform duration-700 group-hover:scale-105">{initials}</span>
+      <span class="absolute bottom-4 left-4 font-mono text-xs text-muted">{stack.slice(0, 3).join(' / ')}</span>
+    </div>
+  )}
+</div>
+
+<style>
+  .cover-ph {
+    background-color: var(--accent-tint);
+    background-image:
+      radial-gradient(circle at 75% 15%, transparent 0, var(--accent-tint) 65%),
+      linear-gradient(var(--rule-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-strong) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+  }
+</style>

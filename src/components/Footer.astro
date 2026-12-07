@@ -1,0 +1,11 @@
+---
+import { site } from '@/data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-rule">
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 py-8 font-mono text-xs text-muted">
+    <p>© {year} {site.name}. Fait avec Astro, à {site.location}.</p>
+    <a href="#contenu" class="link-u hover:text-ink">Haut de page ↑</a>
+  </div>
+</footer>

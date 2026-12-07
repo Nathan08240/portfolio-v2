@@ -1,0 +1,72 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const meta = [
+  { label: 'Année', value: String(data.year) },
+  { label: 'Rôle', value: data.role },
+  { label: 'Stack', value: data.stack.join(', ') },
+];
+---
+
+<Base title={data.title} description={data.summary}>
+  <article>
+    <header class="wrap pt-10 pb-12 lg:pt-16">
+      <a href="/#projets" class="eyebrow inline-flex items-center gap-2 hover:text-ink"><span aria-hidden="true">←</span> Tous les projets</a>
+      <h1 class="display mt-8 max-w-5xl text-[clamp(2.75rem,1.4rem+5.5vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.035em] text-ink" data-reveal>{data.title}</h1>
+      <p class="mt-6 max-w-3xl font-display text-headline font-medium text-balance text-ink-soft" data-reveal style="--d:1">{data.summary}</p>
+
+      <div class="mt-12 grid gap-6 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal style="--d:2">
+        {meta.map((m) => (
+          <div>
+            <p class="eyebrow">{m.label}</p>
+            <p class="mt-1.5 text-ink">{m.value}</p>
+          </div>
+        ))}
+        <div>
+          <p class="eyebrow">Liens</p>
+          <p class="mt-1.5 flex flex-wrap gap-x-4">
+            {data.links.demo && <a href={data.links.demo} target="_blank" rel="noopener" class="text-accent underline underline-offset-4 hover:text-accent-hover">Voir en ligne ↗</a>}
+            {data.links.repo && <a href={data.links.repo} target="_blank" rel="noopener" class="text-accent underline underline-offset-4 hover:text-accent-hover">Code source ↗</a>}
+            {!data.links.demo && !data.links.repo && <span class="text-muted">Privé</span>}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap" data-reveal>
+      <ProjectCover project={project} eager />
+    </div>
+
+    <div class="wrap grid py-16 lg:grid-cols-12 lg:py-24">
+      <div class="prose-p lg:col-span-8 lg:col-start-4">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {next.id !== project.id && (
+    <nav aria-label="Projet suivant" class="border-t border-rule">
+      <a href={`/projets/${next.id}/`} class="group wrap flex items-end justify-between gap-6 py-16 lg:py-24">
+        <span>
+          <span class="eyebrow">Projet suivant</span>
+          <span class="display mt-3 block text-section font-extrabold text-ink transition-colors group-hover:text-accent">{next.data.title}</span>
+        </span>
+        <span aria-hidden="true" class="text-5xl transition-transform duration-300 group-hover:translate-x-2">→</span>
+      </a>
+    </nav>
+  )}
+</Base>
