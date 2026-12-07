@@ -4,7 +4,7 @@
  */
 export const site = {
   /** Tant que c'est vrai, un bandeau « contenu provisoire » s'affiche en haut du site. */
-  draft: true,
+  draft: false,
 
   name: 'Nathan Brancos',
   shortName: 'Nathan',
