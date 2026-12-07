@@ -11,7 +11,7 @@ export const site = {
   role: 'Développeur web full-stack',
   headline: 'Je conçois et développe des applications web, de la base de données à l’interface.',
   intro:
-    'J’aime les produits simples à utiliser et le code simple à maintenir. Je travaille surtout en TypeScript, avec Vue, React et Node.js.', // À COMPLÉTER
+    'Je travaille surtout avec Vue.js, React et Python, et je m’occupe de tout le cycle : analyse du besoin, conception, mise en production.',
   location: 'Reims',
   /** Poste actuel, affiché en haut de la page d'accueil. */
   current: { role: 'Développeur full-stack', company: 'OCI Informatique', place: 'Reims' },
@@ -30,14 +30,14 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    // À COMPLÉTER : ta bio en 3 à 5 lignes
-    'J’ai 26 ans et je suis développeur full-stack chez OCI, à Reims. Ce qui m’a fait commencer, c’est l’envie de comprendre comment un site fonctionne de bout en bout, du serveur jusqu’au pixel.',
-    'Aujourd’hui, je construis des applications accessibles et rapides, et j’aime autant concevoir une API propre que soigner une interface. J’apprends en continu, surtout en lisant le code des autres.',
+    // Brouillon tiré du CV : à relire
+    'J’ai 26 ans et je suis développeur full-stack chez OCI Informatique, à Reims. Avant ça, j’ai passé un an et demi chez HK-TECH, d’abord en alternance puis en CDI, à moderniser des stacks et à mettre des applications en production.',
+    'En freelance, j’ai conseillé des clients sur l’architecture de leurs outils, donné des cours en école supérieure et encadré des stagiaires. J’aime autant construire que transmettre : traduire un besoin en solution technique, puis l’expliquer simplement.',
   ],
   facts: [
     { label: 'Basé à', value: 'Reims' },
-    { label: 'Langues', value: 'Français, anglais' }, // À COMPLÉTER
-    { label: 'En ce moment', value: 'Je refais ce portfolio avec Astro' },
+    { label: 'Langues', value: 'Français natif, anglais professionnel' },
+    { label: 'En ce moment', value: 'Développeur chez OCI Informatique' },
   ],
 };
 
@@ -45,10 +45,10 @@ export type SkillGroup = { title: string; items: string[]; focus?: string[] };
 
 /** « focus » : les compétences mises en avant (affichées en premier et en couleur). */
 export const skills: SkillGroup[] = [
-  { title: 'Front-end', items: ['TypeScript', 'Vue.js / Nuxt', 'React / Next.js', 'Tailwind CSS', 'Accessibilité'], focus: ['TypeScript', 'Vue.js / Nuxt'] },
-  { title: 'Back-end', items: ['Node.js', 'Express', 'Python', 'FastAPI', 'API REST'], focus: ['Node.js'] },
-  { title: 'Données', items: ['SQL', 'SQLite', 'PostgreSQL', 'Sequelize'] },
-  { title: 'Outils', items: ['Git', 'Docker', 'Coolify', 'Vite', 'Astro'] },
+  { title: 'Front-end', items: ['Vue.js', 'React', 'JavaScript', 'Tailwind CSS', 'UX/UI'], focus: ['Vue.js', 'React'] },
+  { title: 'Back-end', items: ['Python', 'Node.js', 'API REST', 'C++ / ESP32'], focus: ['Python'] },
+  { title: 'Données et infra', items: ['SQL', 'NoSQL', 'Docker', 'Git', 'CI/CD', 'Unix'], focus: ['Docker'] },
+  { title: 'Conseil et transmission', items: ['Analyse des besoins', 'Architecture', 'Encadrement', 'Pédagogie', 'Méthodes agiles'], focus: ['Analyse des besoins'] },
 ];
 
 export const nav = [

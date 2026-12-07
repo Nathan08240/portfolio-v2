@@ -8,9 +8,11 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      year: z.number(),
+      year: z.union([z.number(), z.string()]),
+      context: z.string().optional(),
       role: z.string(),
-      stack: z.array(z.string()),
+      stack: z.array(z.string()).default([]),
+      mark: z.string().optional(), // texte de la vignette sans image
       order: z.number().default(99),
       cover: image().optional(),
       coverAlt: z.string().optional(),

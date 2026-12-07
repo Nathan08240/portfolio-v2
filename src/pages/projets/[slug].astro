@@ -16,7 +16,7 @@ const { project, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const meta = [
-  { label: 'Année', value: String(data.year) },
+  { label: 'Année', value: String(data.year) + (data.context ? ` · ${data.context}` : '') },
   { label: 'Rôle', value: data.role },
   { label: 'Stack', value: data.stack.join(', ') },
 ];
