@@ -2,23 +2,14 @@
 title: Système de badge connecté
 summary: "Un système de badge avec un ESP32 programmé en C++, de la lecture du badge jusqu’au traitement côté serveur."
 year: "2022-2024"
-context: Projet d’école, CESI Reims
-role: À préciser
+context: Projet de formation, CESI Reims
+role: Projet étudiant
 stack: [C++, ESP32]
 mark: ESP32
 order: 2
 draft: true
 ---
 
-## Le contexte
+Projet réalisé pendant ma formation au CESI de Reims : un système de badge construit autour d’un microcontrôleur ESP32 programmé en C++.
 
-À COMPLÉTER : le besoin de départ, l’équipe, la durée.
-
-## Ce que j’ai fait
-
-- Ton rôle précis et les choix techniques importants.
-- Une difficulté rencontrée et comment tu l’as résolue.
-
-## Le résultat
-
-Ce que le projet a permis, et ce que tu en as appris.
+Ce projet m’a fait travailler sur de l’embarqué, loin du web : gestion du matériel, contraintes de mémoire et communication entre le badge et le reste du système.
