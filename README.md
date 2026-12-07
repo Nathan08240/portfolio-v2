@@ -25,5 +25,5 @@ Mettre `draft: false` dans `src/data/site.ts` retire le bandeau « Maquette ». 
 
 ## Déploiement
 
-`docker build --build-arg SITE_URL=https://mon-domaine.fr -t portfolio .` puis le conteneur écoute sur le port 3000.
-Dans Coolify : type Dockerfile, port 3000, variable de build `SITE_URL`. L’ancien volume `/app/data` n’est plus utilisé.
+`docker build -t portfolio .` puis le conteneur écoute sur le port 3000. Le site est servi sur https://nbrcs.pro (modifiable avec `--build-arg SITE_URL=...`).
+Dans Coolify : type Dockerfile, port 3000, rien d’autre à régler. L’ancien volume `/app/data` n’est plus utilisé.

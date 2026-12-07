@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Remplacer par l'adresse définitive du site (sert au sitemap et aux balises de partage)
-const SITE_URL = process.env.SITE_URL ?? 'https://nathan.example.com';
+// Adresse du site (sitemap, balises de partage). Surchargeable par la variable SITE_URL.
+const SITE_URL = process.env.SITE_URL || 'https://nbrcs.pro';
 
 export default defineConfig({
   site: SITE_URL,

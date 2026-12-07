@@ -5,8 +5,8 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
-# Adresse publique du site (sitemap, balises de partage). À définir dans Coolify.
-ARG SITE_URL
+# Adresse publique du site (sitemap, balises de partage)
+ARG SITE_URL=https://nbrcs.pro
 ENV SITE_URL=$SITE_URL
 RUN pnpm build
 
