@@ -1,25 +1,52 @@
 # Parcours. kind: work (expérience) ou education (formation).
-# Dates au format AAAA-MM, end absent = en cours. Les réalisations (highlights) sont À COMPLÉTER.
+# Dates au format AAAA-MM, end absent = en cours.
+# highlights : 1 à 3 réalisations par poste (À COMPLÉTER).
 - id: oci
   kind: work
   title: Développeur full-stack
-  org: OCI
+  org: OCI Informatique
+  contract: CDI
   place: Reims
   start: "2026-05"
   highlights: []
-- id: independant
+- id: freelance
   kind: work
   title: Développeur full-stack indépendant
   org: Freelance
+  contract: Hybride
   place: Reims
-  start: "2025-05"
-  end: "2026-04"
+  start: "2025-03"
+  end: "2026-05"
   highlights: []
-- id: hktech
+- id: hktech-cdi
   kind: work
-  title: Développeur full-stack
-  org: HKTECH
+  title: Software Developer
+  org: HK-TECH
+  contract: CDI
   place: Reims
-  start: "2023-01"
-  end: "2025-04"
+  start: "2024-09"
+  end: "2025-03"
   highlights: []
+- id: hktech-alternance
+  kind: work
+  title: Software Developer
+  org: HK-TECH
+  contract: Alternance
+  place: Reims
+  start: "2023-09"
+  end: "2024-09"
+  highlights: []
+- id: cesi-bac3
+  kind: education
+  title: Bac +3, programmation informatique
+  org: CESI
+  place: Reims
+  start: "2023-09"
+  end: "2024-09"
+- id: cesi-bac2
+  kind: education
+  title: Bac +2, programmation informatique
+  org: CESI
+  place: Reims
+  start: "2022-07"
+  end: "2023-07"

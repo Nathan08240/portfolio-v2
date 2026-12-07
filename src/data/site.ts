@@ -14,12 +14,12 @@ export const site = {
     'J’aime les produits simples à utiliser et le code simple à maintenir. Je travaille surtout en TypeScript, avec Vue, React et Node.js.', // À COMPLÉTER
   location: 'Reims',
   /** Poste actuel, affiché en haut de la page d'accueil. */
-  current: { role: 'Développeur full-stack', company: 'OCI', place: 'Reims' },
+  current: { role: 'Développeur full-stack', company: 'OCI Informatique', place: 'Reims' },
 
   email: 'branconathan@gmail.com',
   links: {
     github: 'https://github.com/Nathan08240',
-    linkedin: '', // À COMPLÉTER
+    linkedin: 'https://www.linkedin.com/in/nbrcs/',
   },
   /** Fichier à déposer dans public/, par exemple /cv-nathan.pdf. Laisser vide pour masquer le bouton. */
   cv: '',

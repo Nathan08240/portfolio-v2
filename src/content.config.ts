@@ -27,6 +27,7 @@ const experiences = defineCollection({
     kind: z.enum(['work', 'education']),
     title: z.string(),
     org: z.string(),
+    contract: z.string().optional(),
     place: z.string().optional(),
     start: z.string(), // AAAA-MM
     end: z.string().optional(), // vide = en cours
